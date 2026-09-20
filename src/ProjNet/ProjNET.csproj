@@ -1,12 +1,14 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <RootNamespace>ProjNet</RootNamespace>
-    <TargetFrameworks>netstandard2.0;netstandard2.1</TargetFrameworks>
+    <TargetFrameworks>netstandard2.0;netstandard2.1;net10.0</TargetFrameworks>
     <SignAssembly>true</SignAssembly>
-	  <EnablePackageValidation>true</EnablePackageValidation>
-	  <PackageValidationBaselineVersion>2.0.0</PackageValidationBaselineVersion>
+	<EnablePackageValidation>true</EnablePackageValidation>
+	<PackageValidationBaselineVersion>2.0.0</PackageValidationBaselineVersion>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <IsTrimmable Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0'))">true</IsTrimmable>
   </PropertyGroup>
 
   <PropertyGroup Label="Assembly Info">
@@ -25,9 +27,15 @@ Proj.NET performs point-to-point coordinate conversions between geodetic coordin
     <PackageTags>OGC;SFS;Projection</PackageTags>
   </PropertyGroup>
 
-  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
-    <PackageReference Include="System.Memory" Version="4.6.0" />
-	<!--<PackageReference Include="System.Numerics.Vectors" Version="4.6.0" />-->
+  <ItemGroup>
+    <PackageReference Include="System.Memory" Version="4.6.3" />
+    <PackageReference Include="System.Numerics.Vectors" Version="4.6.1" />
   </ItemGroup>
 
+  <PropertyGroup Condition="'$(SuppressXmlDocWarnings)'==''">
+    <SuppressXmlDocWarnings>false</SuppressXmlDocWarnings>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(SuppressXmlDocWarnings)'=='true'">
+    <NoWarn>$(NoWarn);CS1574;CS1591</NoWarn>
+  </PropertyGroup>
 </Project>

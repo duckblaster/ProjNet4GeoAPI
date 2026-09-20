@@ -1,6 +1,7 @@
 using ProjNet.CoordinateSystems.Transformations;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 
 namespace ProjNet.CoordinateSystems.Projections
 {
@@ -33,13 +34,13 @@ namespace ProjNet.CoordinateSystems.Projections
             Register("albers", typeof(AlbersProjection));
             Register("albers_conic_equal_area", typeof(AlbersProjection));
 
-            Register("krovak", typeof(KrovakProjection));
+			Register("krovak", typeof(KrovakProjection));
 
-            Register("polyconic", typeof(PolyconicProjection));
-
+			Register("polyconic", typeof(PolyconicProjection));
+			
             Register("lambert_conformal_conic", typeof(LambertConformalConic2SP));
-            Register("lambert_conformal_conic_2sp", typeof(LambertConformalConic2SP));
-            Register("lambert_conic_conformal_(2sp)", typeof(LambertConformalConic2SP));
+			Register("lambert_conformal_conic_2sp", typeof(LambertConformalConic2SP));
+			Register("lambert_conic_conformal_(2sp)", typeof(LambertConformalConic2SP));
             Register("lambert_tangential_conformal_conic_projection", typeof(LambertConformalConic2SP));
 
             Register("lambert_azimuthal_equal_area", typeof(LambertAzimuthalEqualAreaProjection));
@@ -58,7 +59,11 @@ namespace ProjNet.CoordinateSystems.Projections
         /// </summary>
         /// <param name="name"></param>
         /// <param name="type"></param>
-        public static void Register(string name, Type type)
+        public static void Register(string name,
+#if NET8_0_OR_GREATER
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)]
+#endif
+        Type type)
         {
             if (string.IsNullOrWhiteSpace(name))
                 throw new ArgumentNullException(nameof(name));
@@ -99,6 +104,10 @@ namespace ProjNet.CoordinateSystems.Projections
         /// </summary>
         /// <param name="aliasName"></param>
         /// <param name="existingName"></param>
+#if NET8_0_OR_GREATER
+        [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2067",
+            Justification = "The list only contains types stored through the annotated setter.")]
+#endif
         public static void RegisterAlias(string aliasName, string existingName)
         {
             lock (RegistryLock)
@@ -112,7 +121,11 @@ namespace ProjNet.CoordinateSystems.Projections
             }
         }
 
-        private static Type CheckConstructor(Type type)
+        private static Type CheckConstructor(
+#if NET8_0_OR_GREATER
+            [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicConstructors)]
+#endif
+        Type type)
         {
             // find a constructor that accepts exactly one parameter that's an
             // instance of List<ProjectionParameter>, and then return the exact
@@ -130,6 +143,10 @@ namespace ProjNet.CoordinateSystems.Projections
             return null;
         }
 
+#if NET8_0_OR_GREATER
+        [UnconditionalSuppressMessage("ReflectionAnalysis", "IL2067",
+            Justification = "The list only contains types stored through the annotated setter.")]
+#endif
         internal static MathTransform CreateProjection(string className, IEnumerable<ProjectionParameter> parameters)
         {
             string key = ProjectionNameToRegistryKey(className);
