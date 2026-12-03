@@ -18,7 +18,7 @@ jobs:
     - name: Setup .NET 
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 8
+        dotnet-version: 11
 
     - name: Build
       run: dotnet build -c Release -v minimal -p:WarningLevel=3
@@ -44,10 +44,10 @@ jobs:
     if: github.event_name == 'push' && (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/master')
 
     steps:
-    - name: Setup .NET 8
+    - name: Setup .NET 11
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 8
+        dotnet-version: 11
 
     - name: Download Package Files
       uses: actions/download-artifact@v4.1.7
@@ -69,10 +69,10 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
 
     steps:
-    - name: Setup .NET 8
+    - name: Setup .NET 11
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 8
+        dotnet-version: 11
 
     - name: Download Package Files
       uses: actions/download-artifact@v4.1.7

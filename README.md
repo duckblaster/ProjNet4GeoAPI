@@ -43,7 +43,7 @@ Join the [![Gitter](https://img.shields.io/gitter/room/TechnologyAdvice/Stardust
 ### Supports:
 * Datum transformations
 * Geographic, Geocentric, and Projected coordinate systems
-* Compatible with Microsoft .NetStandard 2.0
+* Compatible with .NET Standard 2.0, .NET 10, and .NET 11
 * Converts coordinate systems to/from Well-Known Text (WKT) and to XML
 
 ### Projection types currently supported:
